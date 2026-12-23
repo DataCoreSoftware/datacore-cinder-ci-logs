@@ -1,0 +1,149 @@
+
+[DEFAULT]
+vif_plugging_timeout = 300
+vif_plugging_is_fatal = True
+compute_driver = libvirt.LibvirtDriver
+default_ephemeral_format = ext4
+pointer_model = ps2mouse
+graceful_shutdown_timeout = 5
+metadata_workers = 4
+osapi_compute_workers = 4
+transport_url = ***
+log_color = False
+logging_exception_prefix = ERROR %(name)s [01;35m%(instance)s[00m
+logging_default_format_string = %(color)s%(levelname)s %(name)s [[00;36m-%(color)s] [01;35m%(instance)s%(color)s%(message)s[00m
+logging_context_format_string = %(color)s%(levelname)s %(name)s [[01;36m%(global_request_id)s %(request_id)s [00;36m%(project_name)s %(user_name)s%(color)s] [01;35m%(instance)s%(color)s%(message)s[00m
+logging_debug_format_suffix = [00;33m{{(pid=%(process)d) %(funcName)s %(pathname)s:%(lineno)d}}[00m
+instances_path = /source_code/stack/data/nova/instances
+state_path = /source_code/stack/data/nova
+enabled_apis = osapi_compute
+service_down_time = 720
+report_interval = 120
+shutdown_timeout = 0
+metadata_listen = 0.0.0.0
+osapi_compute_listen = 0.0.0.0
+my_ip = 10.200.8.234
+rootwrap_config = /etc/nova/rootwrap.conf
+allow_resize_to_same_host = True
+debug = True
+
+[wsgi]
+api_paste_config = /etc/nova/api-paste.ini
+
+[filter_scheduler]
+track_instance_changes = False
+enabled_filters = ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter,ServerGroupAntiAffinityFilter,ServerGroupAffinityFilter,SameHostFilter,DifferentHostFilter
+
+[scheduler]
+workers = 4
+
+[neutron]
+region_name = RegionOne
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = nova
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+service_metadata_proxy = True
+default_floating_pool = public
+
+[api]
+response_validation = error
+
+[key_manager]
+fixed_key = ***
+backend = nova.keymgr.conf_key_mgr.ConfKeyManager
+
+[database]
+connection = ***
+
+[api_database]
+connection = ***
+
+[cache]
+memcache_servers = localhost:11211
+backend = dogpile.cache.memcached
+enabled = True
+
+[oslo_policy]
+enforce_new_defaults = True
+
+[keystone_authtoken]
+memcached_servers = localhost:11211
+www_authenticate_uri = http://10.200.8.234/identity
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = nova
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+
+[cinder]
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = nova
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+os_region_name = RegionOne
+
+[oslo_concurrency]
+lock_path = /source_code/stack/data/nova
+
+[upgrade_levels]
+compute = auto
+
+[oslo_messaging_notifications]
+transport_url = ***
+driver = messagingv2
+
+[notifications]
+notification_format = unversioned
+
+[conductor]
+workers = 4
+
+[service_user]
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = nova
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+send_service_user_token = ***
+
+[libvirt]
+live_migration_uri = qemu+ssh://stack@%s/system
+cpu_models = Nehalem
+cpu_mode = custom
+virt_type = qemu
+
+[placement]
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = nova
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+
+[os_brick]
+lock_path = /source_code/stack/data/os_brick
+
+[os_vif_ovs]
+isolate_vif = False

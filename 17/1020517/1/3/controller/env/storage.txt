@@ -1,0 +1,25 @@
+tcp: [2] 10.200.8.7:3260,1 iqn.2000-08.com.datacore:arunr3-1 (non-flash)
+tcp: [43] 10.200.7.7:3260,1 iqn.2000-08.com.datacore:arunr2-2 (non-flash)
+
+NAME     SIZE TYPE TRAN   VENDOR   MODEL
+fd0        4K disk                 
+loop0      4K loop                 
+loop1     74M loop                 
+loop2   66.8M loop                 
+loop3  287.3M loop                 
+loop4   12.8M loop                 
+loop5  531.5M loop                 
+loop6    616M loop                 
+loop7    402M loop                 
+loop8   91.7M loop                 
+loop9   11.9M loop                 
+loop10  32.5M loop                 
+loop11   828K loop                 
+sda      100G disk        Msft     Virtual Disk
+sdb       50G disk        Msft     Virtual Disk
+├─sdb1     1M part                 
+└─sdb2    50G part                 
+sdc        1G disk iscsi  DataCore Virtual Disk
+sr0     1024M rom  ata    Msft     Virtual CD
+
+sudo: multipath: command not found

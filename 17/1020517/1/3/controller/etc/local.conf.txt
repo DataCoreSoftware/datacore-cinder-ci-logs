@@ -1,0 +1,24 @@
+[[local|localrc]]
+ADMIN_PASSWORD=***
+DATABASE_PASSWORD=***
+RABBIT_PASSWORD=***
+SERVICE_PASSWORD=***
+
+HOST_IP=10.200.8.234
+DEST=/source_code/stack
+DATA_DIR=$DEST/data
+LOGFILE=$DEST/logs/stack.sh.log
+LOG_COLOR=False
+
+# DataCore SANsymphony backend (credentials kept out of this file)
+source $DEST/.datacore.env
+CINDER_ENABLED_BACKENDS=datacore:datacore-iscsi
+TEMPEST_VOLUME_VENDOR=DataCore
+TEMPEST_STORAGE_PROTOCOL=iSCSI
+
+# Change under test: master by default, CI sets CINDER_BRANCH=refs/changes/..
+CINDER_BRANCH=${CINDER_BRANCH:-master}
+
+enable_service tempest
+disable_service c-bak
+disable_service horizon

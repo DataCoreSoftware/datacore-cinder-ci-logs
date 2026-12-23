@@ -1,0 +1,109 @@
+
+[keystone_authtoken]
+memcached_servers = localhost:11211
+www_authenticate_uri = http://10.200.8.234/identity
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = cinder
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+
+[DEFAULT]
+cinder_internal_tenant_user_id = 2bc8fc655c074b4e8985423f0930358b
+cinder_internal_tenant_project_id = 58ff7fb2e2184642b036b468724cecfe
+graceful_shutdown_timeout = 5
+glance_api_servers = http://10.200.8.234/image
+log_color = False
+logging_exception_prefix = ERROR %(name)s [01;35m%(instance)s[00m
+logging_default_format_string = %(color)s%(levelname)s %(name)s [[00;36m-%(color)s] [01;35m%(instance)s%(color)s%(message)s[00m
+logging_context_format_string = %(color)s%(levelname)s %(name)s [[01;36m%(global_request_id)s %(request_id)s [00;36m%(project_name)s %(user_name)s%(color)s] [01;35m%(instance)s%(color)s%(message)s[00m
+logging_debug_format_suffix = [00;33m{{(pid=%(process)d) %(funcName)s %(pathname)s:%(lineno)d}}[00m
+transport_url = ***
+default_volume_type = datacore-iscsi
+enabled_backends = datacore-iscsi
+service_down_time = 720
+report_interval = 120
+rpc_response_timeout = 120
+quota_snapshots = 10
+quota_backups = 10
+quota_volumes = 10
+my_ip = 10.200.8.234
+state_path = /source_code/stack/data/cinder
+osapi_volume_extension = cinder.api.contrib.standard_extensions
+rootwrap_config = /etc/cinder/rootwrap.conf
+api_paste_config = /etc/cinder/api-paste.ini
+target_helper = lioadm
+debug = True
+
+[database]
+connection = ***
+
+[oslo_concurrency]
+lock_path = /source_code/stack/data/cinder
+
+[key_manager]
+fixed_key = ***
+backend = cinder.keymgr.conf_key_mgr.ConfKeyManager
+
+[datacore-iscsi]
+image_volume_cache_enabled = True
+use_chap_auth = False
+datacore_disk_failed_delay = 300
+datacore_api_timeout = 300
+datacore_disk_type = single
+datacore_disk_pools = cinder_pool
+san_password = ***
+san_login = Administrator
+san_ip = 10.200.8.175
+volume_driver = cinder.volume.drivers.datacore.iscsi.ISCSIVolumeDriver
+volume_backend_name = datacore-iscsi
+
+[glance]
+memcached_servers = localhost:11211
+www_authenticate_uri = http://10.200.8.234/identity
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = glance
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+
+[nova]
+region_name = RegionOne
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = nova
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+
+[coordination]
+backend_url = etcd3+http://10.200.8.234:2379?api_version=v3
+
+[oslo_policy]
+enforce_new_defaults = true
+
+[service_user]
+cafile = /source_code/stack/data/ca-bundle.pem
+project_domain_name = Default
+project_name = service
+user_domain_name = Default
+password = ***
+username = cinder
+auth_url = http://10.200.8.234/identity
+interface = public
+auth_type = password
+send_service_user_token = ***
+
+[os_brick]
+lock_path = /source_code/stack/data/os_brick
